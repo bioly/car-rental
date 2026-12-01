@@ -39,3 +39,9 @@ app:
       open-duration: 30s
       max-concurrent-calls: 4
       queue-capacity: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health      # expose only /actuator/health, nothing else
