@@ -4,14 +4,19 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:          # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: read              # the robot's key can only read the repository
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: true    # a newer push cancels the older run on the same branch
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15       # a hung build cannot burn your free minutes
     steps:
       - name: Get the code
         uses: actions/checkout@v4
@@ -32,3 +37,10 @@ jobs:
         with:
           name: surefire-reports
           path: target/surefire-reports
+
+      - name: Keep the jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: car-rental-jar
+          path: target/car-rental.jar
+          retention-days: 7
