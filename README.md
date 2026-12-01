@@ -1,5 +1,7 @@
 # Car Rental
 
+![CI](https://github.com/bioly/car-rental/actions/workflows/ci.yml/badge.svg)
+
 A small car rental system. Customers pick a car type (**Sedan, SUV or Van**), a pick-up date and time and a number of
 days. A reservation is accepted only if a car of that type is free for the **whole** period. Stock per type is limited.
 
@@ -226,5 +228,4 @@ I favoured depth in the booking core over breadth, and kept the rest thin. These
   availability, so extending each reservation by a configurable gap would go there.
 - **Physical car assignment and a pick-up / return workflow**, which is the natural next step after booking by type.
 - **Online payment.** It would bring PCI scope, so it should go through a hosted payment page and never touch card data.
-- **Operations:** a health endpoint, a CI pipeline (`mvn verify`), metrics for the resilience layer, and token-based
-  authentication.
+- **Operations:** a health endpoint, metrics for the resilience layer, and token-based authentication. CI already runs `mvn verify` on every pull request.
