@@ -1,11 +1,3 @@
-target/
-.idea/
-*.iml
-.vscode/
-.DS_Store
-*.log
-
-# Local study notes, not published
-docs/
-WALKTHROUGH.*
-walkthrough.*
+# Send only the built jar to the Docker build, nothing else.
+*
+!target/car-rental.jar
