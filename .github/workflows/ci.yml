@@ -80,3 +80,34 @@ jobs:
       - name: Stop the app
         if: always()
         run: kill "$(cat app.pid)" || true
+
+  docker-smoke-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the code (Dockerfile and script)
+        uses: actions/checkout@v4
+
+      - name: Get the jar built by the previous job
+        uses: actions/download-artifact@v4
+        with:
+          name: car-rental-jar
+          path: target
+
+      - name: Build the image
+        run: docker build -t car-rental:${{ github.sha }} .
+
+      - name: Start the container
+        run: docker run -d --name car-rental -p 8080:8080 car-rental:${{ github.sha }}
+
+      - name: Smoke test against the container
+        run: bash scripts/smoke-test.sh http://localhost:8080
+
+      - name: Show the container log when something failed
+        if: failure()
+        run: docker logs car-rental
+
+      - name: Remove the container
+        if: always()
+        run: docker rm -f car-rental

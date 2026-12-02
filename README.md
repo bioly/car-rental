@@ -37,6 +37,15 @@ The licence check is a fake government registry. It answers by the licence numbe
 valid for 10 days, `FAIL` is a technical failure, `SLOW` is a 5 second response, anything else is valid for 5 years.
 Register your own customer with such a prefix to try each case.
 
+## Run with Docker
+
+```bash
+mvn clean verify -DskipTests
+docker build -t car-rental:local .
+docker run --rm -p 8080:8080 car-rental:local
+bash scripts/smoke-test.sh          # checks health and the availability endpoint
+```
+
 ## REST API
 
 Everything is under `/api/v1`, and errors are RFC 7807 `application/problem+json`.
