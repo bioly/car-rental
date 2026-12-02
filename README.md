@@ -228,4 +228,4 @@ I favoured depth in the booking core over breadth, and kept the rest thin. These
   availability, so extending each reservation by a configurable gap would go there.
 - **Physical car assignment and a pick-up / return workflow**, which is the natural next step after booking by type.
 - **Online payment.** It would bring PCI scope, so it should go through a hosted payment page and never touch card data.
-- **Operations:** a health endpoint, metrics for the resilience layer, and token-based authentication. CI already runs `mvn verify` on every pull request.
+- **Operations:** metrics for the resilience layer and token-based authentication. CI runs `mvn verify` and a smoke test of the packaged jar on every pull request, and `/actuator/health` is available.
