@@ -42,8 +42,9 @@ class SecurityConfig {
     SecurityFilterChain uiSecurity(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/login", "/register", "/error",
-                                "/css/**", "/webjars/**",
-                                "/actuator/health", "/actuator/health/**").permitAll()
+                                "/css/**", "/webjars/**"
+                                //"/actuator/health", "/actuator/health/**").permitAll()
+                                ).permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .formLogin(form -> form.loginPage("/login").permitAll())
